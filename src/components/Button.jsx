@@ -1,9 +1,13 @@
-import React from 'react'
-
-export default function Button({text, handleClick}) {
+const Button = ({ label, onClick, disabled }) => {
   return (
-    <a href="#" className="f5 no-underline black bg-animate hover-bg-black hover-white inline-flex items-center pa3 ba border-box mr4" onClick={handleClick}>
-      <span className="pl1">{text}</span>
-    </a>
-  )
-}
+    <button
+      className={`pa2 mh2 ba br2 ${disabled ? "gray bg-light-gray" : "pointer"}`}
+      onClick={onClick}
+      disabled={disabled}
+    >
+      {label}
+    </button>
+  );
+};
+
+export default Button;
